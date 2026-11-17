@@ -10,3 +10,9 @@ const priceFormatter = new Intl.NumberFormat('en-US', {
 export function formatPrice(price: number): string {
   return `R ${priceFormatter.format(price)}`;
 }
+
+// The brief calls the middle course "Main Course", so that is the label the chef sees. The saved
+// value stays "Main" so the menu already in storage does not have to be rewritten.
+export function formatCourseLabel(course: string): string {
+  return course === 'Main' ? 'Main Course' : course;
+}

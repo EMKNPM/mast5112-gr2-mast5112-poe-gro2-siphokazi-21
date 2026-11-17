@@ -7,7 +7,7 @@ import type { TextStyle, ViewStyle } from 'react-native';
 
 import { COLORS, FONT } from '../constants';
 import type { Course, MenuItem } from '../types';
-import { formatPrice } from '../utils/format';
+import { formatCourseLabel, formatPrice } from '../utils/format';
 import { AppButton } from './AppButton';
 
 interface MenuItemCardProps {
@@ -41,7 +41,7 @@ export function MenuItemCard({ item, onEdit, onDelete }: MenuItemCardProps) {
       <View style={styles.topRow}>
         <Text style={styles.dishName}>{item.dishName}</Text>
         <View style={[styles.tag, tagStyle.container]}>
-          <Text style={[styles.tagText, tagStyle.text]}>{item.course}</Text>
+          <Text style={[styles.tagText, tagStyle.text]}>{formatCourseLabel(item.course)}</Text>
         </View>
       </View>
 

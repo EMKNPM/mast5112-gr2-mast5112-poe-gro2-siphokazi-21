@@ -4,7 +4,7 @@
 // filter, and useMemo (Meta Platforms, Inc., 2026h) so the list is only filtered when something changes.
 
 import { useMemo, useState } from 'react';
-import { Alert, FlatList, Platform, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { CompositeScreenProps } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -72,6 +72,7 @@ export function MenuListScreen({ navigation }: MenuListScreenProps) {
   }
 
   const dishWord = menuItems.length === 1 ? 'dish' : 'dishes';
+  const hasFilters = searchText.trim().length > 0 || courseFilter !== 'All';
 
   return (
     <View style={styles.screen}>
@@ -104,9 +105,23 @@ export function MenuListScreen({ navigation }: MenuListScreenProps) {
               onClear={() => setSearchText('')}
             />
             <CourseFilter selected={courseFilter} onSelect={setCourseFilter} />
-            <Text style={styles.resultCount}>
-              Showing {filteredItems.length} of {menuItems.length} {dishWord}
-            </Text>
+            <View style={styles.countRow}>
+              <Text style={styles.resultCount}>
+                Showing {filteredItems.length} of {menuItems.length} {dishWord}
+              </Text>
+              {/* One tap puts the search word and the course back to the full menu. */}
+              {hasFilters ? (
+                <Pressable
+                  onPress={clearFilters}
+                  accessibilityRole="button"
+                  accessibilityLabel="Clear the search and the course filter"
+                  hitSlop={6}
+                  style={styles.clearFiltersButton}
+                >
+                  <Text style={styles.clearFiltersText}>Clear filters</Text>
+                </Pressable>
+              ) : null}
+            </View>
           </View>
         }
         ListEmptyComponent={
@@ -150,9 +165,26 @@ const styles = StyleSheet.create({
     gap: 12,
     marginBottom: 14,
   },
+  countRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
   resultCount: {
+    flex: 1,
     color: COLORS.muted,
     fontSize: FONT.small,
+  },
+  clearFiltersButton: {
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: 4,
+  },
+  clearFiltersText: {
+    color: COLORS.primary,
+    fontSize: FONT.body,
+    fontWeight: '600',
   },
   separator: {
     height: 12,

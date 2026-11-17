@@ -13,7 +13,7 @@ import { StatCard } from '../components/StatCard';
 import { COLORS, COURSES, FONT } from '../constants';
 import { useMenu } from '../hooks/useMenu';
 import type { MainTabParamList } from '../types';
-import { formatPrice } from '../utils/format';
+import { formatCourseLabel, formatPrice } from '../utils/format';
 import { getMenuStatistics } from '../utils/statistics';
 
 type StatisticsScreenProps = BottomTabScreenProps<MainTabParamList, 'Statistics'>;
@@ -54,7 +54,7 @@ export function StatisticsScreen({ navigation }: StatisticsScreenProps) {
                 {COURSES.map((course) => (
                   <StatCard
                     key={course}
-                    label={course}
+                    label={formatCourseLabel(course)}
                     value={String(statistics.perCourse[course])}
                     style={styles.card}
                   />
@@ -68,8 +68,13 @@ export function StatisticsScreen({ navigation }: StatisticsScreenProps) {
                 {COURSES.map((course) => (
                   <StatCard
                     key={course}
-                    label={course}
-                    value={formatPrice(statistics.averagePerCourse[course])}
+                    label={formatCourseLabel(course)}
+                    // A course with no dishes has no average, and R 0.00 would look like a wrong price.
+                    value={
+                      statistics.perCourse[course] === 0
+                        ? '\u2013'
+                        : formatPrice(statistics.averagePerCourse[course])
+                    }
                     style={styles.card}
                   />
                 ))}

@@ -6,6 +6,7 @@ import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 
 import { COLORS, COURSE_FILTERS, FONT } from '../constants';
 import type { CourseFilter } from '../types';
+import { formatCourseLabel } from '../utils/format';
 
 interface CourseFilterProps {
   selected: CourseFilter;
@@ -21,18 +22,19 @@ export function CourseFilter({ selected, onSelect }: CourseFilterProps) {
     >
       {COURSE_FILTERS.map((filter) => {
         const isSelected = filter === selected;
+        const label = formatCourseLabel(filter);
 
         return (
           <Pressable
             key={filter}
             onPress={() => onSelect(filter)}
             accessibilityRole="button"
-            accessibilityLabel={`Show ${filter} dishes`}
+            accessibilityLabel={`Show ${label} dishes`}
             accessibilityState={{ selected: isSelected }}
             style={[styles.chip, isSelected && styles.selectedChip]}
           >
             <Text style={[styles.chipText, isSelected && styles.selectedChipText]}>
-              {filter}
+              {label}
             </Text>
           </Pressable>
         );

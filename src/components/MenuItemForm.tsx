@@ -9,6 +9,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } fr
 import { Picker } from '@react-native-picker/picker';
 
 import { COLORS, COURSES, FONT } from '../constants';
+import { formatCourseLabel } from '../utils/format';
 import type { Course, MenuItem, MenuItemFormErrors, MenuItemFormValues, MenuItemInput } from '../types';
 import { hasFormErrors, validateMenuItem } from '../utils/validation';
 import { AppButton } from './AppButton';
@@ -127,7 +128,11 @@ export function MenuItemForm({ initialItem, submitLabel, onSubmit }: MenuItemFor
             >
               <Picker.Item label="Choose a course" value="" />
               {COURSES.map((courseName) => (
-                <Picker.Item key={courseName} label={courseName} value={courseName} />
+                <Picker.Item
+                  key={courseName}
+                  label={formatCourseLabel(courseName)}
+                  value={courseName}
+                />
               ))}
             </Picker>
           </View>
