@@ -1,37 +1,24 @@
 // Reference note:
-// First version of the entry file. I used View and Text from the Core Components page
-// (Meta Platforms, Inc., 2026a) to put the app name on the screen.
+// I set up NavigationContainer as shown in the React Navigation getting started guide (React
+// Navigation, 2026a), and wrapped everything in SafeAreaProvider so the blue header clears the notch.
+// The menu state provider sits above the navigation so all three tabs read the same list.
 
+import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { MenuProvider } from './src/hooks/useMenu';
+import { AppNavigator } from './src/navigation/AppNavigator';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Chef's Menu</Text>
-      <Text style={styles.subtitle}>Menu manager for Christoffel's Restaurant</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <MenuProvider>
+        <NavigationContainer>
+          <StatusBar style="light" />
+          <AppNavigator />
+        </NavigationContainer>
+      </MenuProvider>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#EFF6FF',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 24,
-  },
-  title: {
-    color: '#1E3A8A',
-    fontSize: 26,
-    fontWeight: '700',
-    marginBottom: 6,
-  },
-  subtitle: {
-    color: '#6B7280',
-    fontSize: 14,
-    textAlign: 'center',
-  },
-});
