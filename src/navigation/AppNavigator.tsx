@@ -27,6 +27,8 @@ function MainTabs() {
         tabBarInactiveTintColor: COLORS.muted,
         tabBarStyle: styles.tabBar,
         tabBarLabelStyle: styles.tabLabel,
+        // No icons on purpose, so the tab bar stays plain text and no placeholder triangle shows.
+        tabBarIcon: () => null,
       }}
     >
       <Tab.Screen name="Menu" component={MenuListScreen} />

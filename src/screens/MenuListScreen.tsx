@@ -4,7 +4,7 @@
 // filter, and useMemo (Meta Platforms, Inc., 2026h) so the list is only filtered when something changes.
 
 import { useMemo, useState } from 'react';
-import { Alert, FlatList, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, Platform, StyleSheet, Text, View } from 'react-native';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { CompositeScreenProps } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -51,18 +51,24 @@ export function MenuListScreen({ navigation }: MenuListScreenProps) {
   }
 
   function confirmDelete(item: MenuItem) {
-    Alert.alert(
-      'Delete this dish?',
-      `${item.dishName} will be removed from the menu. This cannot be undone.`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Delete',
-          style: 'destructive',
-          onPress: () => deleteMenuItem(item.id),
-        },
-      ]
-    );
+    const message = `${item.dishName} will be removed from the menu. This cannot be undone.`;
+
+    // Alert does nothing when the app runs in a browser, so on web I ask with the normal confirm box.
+    if (Platform.OS === 'web') {
+      if (window.confirm(`Delete this dish?\n\n${message}`)) {
+        deleteMenuItem(item.id);
+      }
+      return;
+    }
+
+    Alert.alert('Delete this dish?', message, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: () => deleteMenuItem(item.id),
+      },
+    ]);
   }
 
   const dishWord = menuItems.length === 1 ? 'dish' : 'dishes';
