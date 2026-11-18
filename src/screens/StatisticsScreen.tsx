@@ -1,7 +1,7 @@
 // Reference note:
 // The numbers come from my statistics helper, which uses reduce (MDN Web Docs, 2026b) to total the
-// prices. I wrapped the calculation in useMemo (Meta Platforms, Inc., 2026h) so it only runs when the
-// menu changes, and I format every amount with Intl.NumberFormat (MDN Web Docs, 2026c).
+// prices. The totals are wrapped in useMemo so they only run when the menu changes, and every
+// amount is formatted with Intl.NumberFormat (MDN Web Docs, 2026c).
 
 import { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';

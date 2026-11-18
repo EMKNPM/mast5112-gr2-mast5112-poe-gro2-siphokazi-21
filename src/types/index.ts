@@ -1,6 +1,7 @@
 // Reference note:
-// I used the Thinking in React guide (Meta Platforms, Inc., 2026i) to work out which data belongs
-// together. All the dish fields live in one MenuItem type that the form, list and storage share.
+// (Nielsen, 2024) says the app should stay simple and consistent, so I worked out which data
+// belongs together first. All the dish fields live in one MenuItem type that the form, list and
+// storage share.
 
 export type Course = 'Starter' | 'Main' | 'Dessert';
 

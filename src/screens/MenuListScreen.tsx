@@ -1,7 +1,7 @@
 // Reference note:
 // The FlatList page (Meta Platforms, Inc., 2026b) showed me keyExtractor, ItemSeparatorComponent and
 // ListEmptyComponent. I used Array.prototype.filter (MDN Web Docs, 2026a) for the search and course
-// filter, and useMemo (Meta Platforms, Inc., 2026h) so the list is only filtered when something changes.
+// filter, and useMemo so the list is only filtered again when something changes.
 
 import { useMemo, useState } from 'react';
 import { Alert, FlatList, Platform, Pressable, StyleSheet, Text, View } from 'react-native';

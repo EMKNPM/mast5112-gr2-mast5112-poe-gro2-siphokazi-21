@@ -1,6 +1,6 @@
 // Reference note:
-// useState (Meta Platforms, Inc., 2026f) keeps the menu in memory, useEffect (Meta Platforms, Inc.,
-// 2026g) loads it once when the app starts, and the AsyncStorage guide (Expo, 2026a) showed me how
+// useState (Meta Platforms, Inc., 2026e) keeps the menu in memory, useEffect (Meta Platforms, Inc.,
+// 2026f) loads it once when the app starts, and the AsyncStorage guide (Expo, 2026a) showed me how
 // to read the saved list. I kept all of this in one place so every screen sees the same menu.
 
 import { createContext, useContext, useEffect, useState } from 'react';

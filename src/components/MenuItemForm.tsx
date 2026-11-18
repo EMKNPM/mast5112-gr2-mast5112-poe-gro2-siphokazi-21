@@ -1,8 +1,8 @@
 // Reference note:
-// The KeyboardAvoidingView page (Meta Platforms, Inc., 2026e) showed me how to lift the form above
-// the keyboard. The Picker README (@react-native-picker/picker, 2026) covers selectedValue and
-// onValueChange, which I used for the course list. Errors are shown under each field, following the
-// error prevention heuristic (Nielsen, 2024).
+// The Picker README (@react-native-picker/picker, 2026) covers selectedValue and onValueChange,
+// which I used for the course list. Errors are shown under each field, following the error
+// prevention heuristic (Nielsen, 2024). The form sits in a KeyboardAvoidingView so the price field
+// is not hidden while the chef types.
 
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
